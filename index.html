@@ -166,12 +166,21 @@
   <button class="speech-control" type="button" aria-label="Doc noi Welcome to DracoMC">Nghe</button>
   <script>
     const speechButton = document.querySelector(".speech-control");
-    const speechText = "Welcome to DracoMC";
+    const speechText = "Welcome to DracoMC!";
+    const speechSegments = [
+      { text: "Welcome,", rate: 0.82, pitch: 1.28, volume: 1 },
+      { text: "to", rate: 0.88, pitch: 1.08, volume: 0.92 },
+      { text: "DracoMC!", rate: 0.76, pitch: 1.18, volume: 1 }
+    ];
     let speaking = false;
 
     function chooseVoice() {
       const voices = window.speechSynthesis.getVoices();
-      return voices.find((voice) => voice.lang.toLowerCase().startsWith("vi"))
+      const naturalVoices = voices.filter((voice) =>
+        /natural|neural|online|aria|jenny|sonia|emma/i.test(voice.name)
+      );
+
+      return naturalVoices.find((voice) => voice.lang.toLowerCase().startsWith("en"))
         || voices.find((voice) => voice.lang.toLowerCase().startsWith("en"))
         || null;
     }
@@ -181,6 +190,31 @@
       speaking = false;
       speechButton.textContent = "Nghe";
       speechButton.setAttribute("aria-label", `Doc noi ${speechText}`);
+    }
+
+    function speakSegment(index) {
+      if (!speaking || index >= speechSegments.length) {
+        stopSpeech();
+        return;
+      }
+
+      const segment = speechSegments[index];
+      const utterance = new SpeechSynthesisUtterance(segment.text);
+      const voice = chooseVoice();
+
+      if (voice) {
+        utterance.voice = voice;
+        utterance.lang = voice.lang;
+      } else {
+        utterance.lang = "en-US";
+      }
+
+      utterance.rate = segment.rate;
+      utterance.pitch = segment.pitch;
+      utterance.volume = segment.volume;
+      utterance.onend = () => speakSegment(index + 1);
+      utterance.onerror = stopSpeech;
+      window.speechSynthesis.speak(utterance);
     }
 
     speechButton.addEventListener("click", () => {
@@ -195,26 +229,11 @@
         return;
       }
 
-      const utterance = new SpeechSynthesisUtterance(speechText);
-      const voice = chooseVoice();
-      if (voice) {
-        utterance.voice = voice;
-        utterance.lang = voice.lang;
-      } else {
-        utterance.lang = "en-US";
-      }
-      utterance.rate = 0.9;
-      utterance.pitch = 1;
-      utterance.onstart = () => {
-        speaking = true;
-        speechButton.textContent = "Dung";
-        speechButton.setAttribute("aria-label", `Dung doc noi ${speechText}`);
-      };
-      utterance.onend = stopSpeech;
-      utterance.onerror = stopSpeech;
-
+      speaking = true;
+      speechButton.textContent = "Dung";
+      speechButton.setAttribute("aria-label", `Dung doc noi ${speechText}`);
       window.speechSynthesis.cancel();
-      window.speechSynthesis.speak(utterance);
+      speakSegment(0);
     });
 
     window.addEventListener("beforeunload", stopSpeech);
