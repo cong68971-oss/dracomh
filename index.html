@@ -123,15 +123,24 @@
       font-family: inherit;
     }
 
-    .music-player {
-      position: fixed;
-      left: -10000px;
-      top: 0;
-      width: 320px;
-      height: 382px;
-      border: 0;
-      opacity: 0;
-      pointer-events: none;
+    .chill-song-video {
+      display: block;
+      width: min(90vw, 640px);
+      max-height: 60vh;
+      margin: 1.2rem auto 0;
+      border-radius: 8px;
+      background: #000;
+    }
+
+    .chill-song-video[hidden] {
+      display: none;
+    }
+
+    .chill-song-status {
+      display: block;
+      margin-top: 0.6rem;
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 0.8rem;
     }
 
     @keyframes fade-in {
@@ -175,19 +184,25 @@
     <span class="brand">DracoMC</span>
     <a class="social-link" href="https://discord.gg/UJtAmZpQP" target="_blank" rel="noopener noreferrer">Discord DracoMC</a>
     <a class="social-link" href="https://www.tiktok.com/@dracomc.cong04375?_r=1&amp;_t=ZP-9C9dbEVJRUM" target="_blank" rel="noopener noreferrer">TikTok DracoMC</a>
-    <button class="social-link chill-song-button" type="button" aria-controls="chill-song-player" aria-expanded="false">Chill Song</button>
-    <iframe class="music-player" id="chill-song-player" title="For the First Time by Mac DeMarco" allow="autoplay; encrypted-media" aria-hidden="true"></iframe>
+    <button class="social-link chill-song-button" type="button" aria-controls="chill-song-video" aria-expanded="false">Chill Song</button>
+    <video class="chill-song-video" id="chill-song-video" controls playsinline preload="none" hidden>
+      <source src="assets/chill-song.mp4" type="video/mp4">
+      Video playback is not supported by this browser.
+    </video>
+    <span class="chill-song-status" id="chill-song-status" role="status" aria-live="polite"></span>
   </main>
   <script>
     const chillSongButton = document.querySelector(".chill-song-button");
-    const chillSongPlayer = document.querySelector("#chill-song-player");
+    const chillSongVideo = document.querySelector("#chill-song-video");
+    const chillSongStatus = document.querySelector("#chill-song-status");
 
     chillSongButton.addEventListener("click", () => {
-      if (!chillSongPlayer.hasAttribute("src")) {
-        chillSongPlayer.src = "https://www.nhaccuatui.com/mh/auto/WYSvKJY2Gbmy";
-      }
-
+      chillSongVideo.hidden = false;
       chillSongButton.setAttribute("aria-expanded", "true");
+      chillSongVideo.play().catch((error) => {
+        console.error("Could not start the Chill Song video.", error);
+        chillSongStatus.textContent = "Nếu video chưa phát, hãy chạm nút phát trên video.";
+      });
     });
   </script>
 </body>
