@@ -118,6 +118,17 @@
       outline-offset: 3px;
     }
 
+    .background-music {
+      position: fixed;
+      left: 0;
+      bottom: 0;
+      width: 1px;
+      height: 1px;
+      border: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+
     @keyframes fade-in {
       from {
         opacity: 0;
@@ -160,5 +171,13 @@
     <a class="social-link" href="https://discord.gg/UJtAmZpQP" target="_blank" rel="noopener noreferrer">Discord DracoMC</a>
     <a class="social-link" href="https://www.tiktok.com/@dracomc.cong04375?_r=1&amp;_t=ZP-9C9dbEVJRUM" target="_blank" rel="noopener noreferrer">TikTok DracoMC</a>
   </main>
+  <iframe class="background-music" title="For the First Time by Mac DeMarco" allow="autoplay; encrypted-media"></iframe>
+  <script>
+    const musicPlayer = document.querySelector(".background-music");
+
+    document.addEventListener("pointerdown", () => {
+      musicPlayer.src = "https://www.nhaccuatui.com/mh/auto/WYSvKJY2Gbmy";
+    }, { once: true, passive: true });
+  </script>
 </body>
 </html>
