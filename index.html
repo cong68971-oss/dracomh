@@ -168,19 +168,21 @@
     const speechButton = document.querySelector(".speech-control");
     const speechText = "Welcome to DracoMC!";
     const speechSegments = [
-      { text: "Welcome,", rate: 0.82, pitch: 1.28, volume: 1 },
-      { text: "to", rate: 0.88, pitch: 1.08, volume: 0.92 },
-      { text: "DracoMC!", rate: 0.76, pitch: 1.18, volume: 1 }
+      { text: "Welcome to", rate: 0.92, pitch: 0.94, volume: 0.95, pause: 180 },
+      { text: "DracoMC!", rate: 0.76, pitch: 1.2, volume: 1, pause: 0 }
     ];
     let speaking = false;
 
     function chooseVoice() {
       const voices = window.speechSynthesis.getVoices();
-      const naturalVoices = voices.filter((voice) =>
-        /natural|neural|online|aria|jenny|sonia|emma/i.test(voice.name)
-      );
-
-      return naturalVoices.find((voice) => voice.lang.toLowerCase().startsWith("en"))
+      return voices.find((voice) =>
+        voice.lang.toLowerCase().startsWith("en")
+        && /adam/i.test(voice.name)
+      )
+        || voices.find((voice) =>
+          voice.lang.toLowerCase().startsWith("en")
+          && /natural|neural|online|david|mark|guy|male/i.test(voice.name)
+        )
         || voices.find((voice) => voice.lang.toLowerCase().startsWith("en"))
         || null;
     }
@@ -212,7 +214,13 @@
       utterance.rate = segment.rate;
       utterance.pitch = segment.pitch;
       utterance.volume = segment.volume;
-      utterance.onend = () => speakSegment(index + 1);
+      utterance.onend = () => {
+        if (segment.pause) {
+          window.setTimeout(() => speakSegment(index + 1), segment.pause);
+        } else {
+          speakSegment(index + 1);
+        }
+      };
       utterance.onerror = stopSpeech;
       window.speechSynthesis.speak(utterance);
     }
