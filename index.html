@@ -120,6 +120,41 @@
         animation: none;
       }
     }
+
+    .speech-control {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 2;
+      min-width: 96px;
+      min-height: 44px;
+      border: 1px solid rgba(255, 215, 74, 0.55);
+      border-radius: 999px;
+      background: rgba(8, 11, 18, 0.82);
+      color: #fff4b3;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+      font: 700 0.82rem Arial, Helvetica, sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .speech-control:hover {
+      background: rgba(28, 28, 35, 0.92);
+    }
+
+    .speech-control:focus-visible {
+      outline: 3px solid rgba(255, 215, 74, 0.45);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 480px) {
+      .speech-control {
+        right: 16px;
+        bottom: 16px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -128,5 +163,61 @@
     <span class="to">to</span>
     <span class="brand">DracoMC</span>
   </main>
+  <button class="speech-control" type="button" aria-label="Doc noi Welcome to DracoMC">Nghe</button>
+  <script>
+    const speechButton = document.querySelector(".speech-control");
+    const speechText = "Welcome to DracoMC";
+    let speaking = false;
+
+    function chooseVoice() {
+      const voices = window.speechSynthesis.getVoices();
+      return voices.find((voice) => voice.lang.toLowerCase().startsWith("vi"))
+        || voices.find((voice) => voice.lang.toLowerCase().startsWith("en"))
+        || null;
+    }
+
+    function stopSpeech() {
+      window.speechSynthesis.cancel();
+      speaking = false;
+      speechButton.textContent = "Nghe";
+      speechButton.setAttribute("aria-label", `Doc noi ${speechText}`);
+    }
+
+    speechButton.addEventListener("click", () => {
+      if (!("speechSynthesis" in window)) {
+        speechButton.textContent = "Khong ho tro";
+        speechButton.disabled = true;
+        return;
+      }
+
+      if (speaking) {
+        stopSpeech();
+        return;
+      }
+
+      const utterance = new SpeechSynthesisUtterance(speechText);
+      const voice = chooseVoice();
+      if (voice) {
+        utterance.voice = voice;
+        utterance.lang = voice.lang;
+      } else {
+        utterance.lang = "en-US";
+      }
+      utterance.rate = 0.9;
+      utterance.pitch = 1;
+      utterance.onstart = () => {
+        speaking = true;
+        speechButton.textContent = "Dung";
+        speechButton.setAttribute("aria-label", `Dung doc noi ${speechText}`);
+      };
+      utterance.onend = stopSpeech;
+      utterance.onerror = stopSpeech;
+
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utterance);
+    });
+
+    window.addEventListener("beforeunload", stopSpeech);
+  </script>
 </body>
 </html>
