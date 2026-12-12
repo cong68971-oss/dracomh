@@ -88,6 +88,34 @@
       animation: gold-shine 2.8s linear infinite, float 4s 0.2s ease-in-out infinite;
     }
 
+    .discord-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1.5rem;
+      padding: 0.8rem 1.6rem;
+      border: 1px solid rgba(255, 215, 74, 0.7);
+      border-radius: 6px;
+      background: rgba(8, 11, 18, 0.72);
+      color: #fff4b3;
+      font-size: clamp(0.85rem, 2vw, 1rem);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+    }
+
+    .discord-link:hover {
+      transform: translateY(-2px);
+      border-color: #ffd700;
+      background: rgba(255, 215, 0, 0.12);
+    }
+
+    .discord-link:focus-visible {
+      outline: 3px solid rgba(255, 215, 74, 0.45);
+      outline-offset: 3px;
+    }
+
     @keyframes fade-in {
       from {
         opacity: 0;
@@ -162,6 +190,7 @@
     <span class="small">Welcome</span>
     <span class="to">to</span>
     <span class="brand">DracoMC</span>
+    <a class="discord-link" href="https://discord.gg/UJtAmZpQP" target="_blank" rel="noopener noreferrer">Discord DracoMC</a>
   </main>
   <button class="speech-control" type="button" aria-label="Doc noi Welcome to DracoMC">Nghe</button>
   <script>
