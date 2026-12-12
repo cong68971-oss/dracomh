@@ -118,15 +118,13 @@
       outline-offset: 3px;
     }
 
-    .background-music {
-      position: fixed;
-      left: 0;
-      bottom: 0;
-      width: 1px;
-      height: 1px;
+    .music-player {
+      display: block;
+      width: min(90vw, 620px);
+      height: 382px;
+      margin: 1.2rem auto 0;
       border: 0;
-      opacity: 0;
-      pointer-events: none;
+      border-radius: 8px;
     }
 
     @keyframes fade-in {
@@ -170,14 +168,7 @@
     <span class="brand">DracoMC</span>
     <a class="social-link" href="https://discord.gg/UJtAmZpQP" target="_blank" rel="noopener noreferrer">Discord DracoMC</a>
     <a class="social-link" href="https://www.tiktok.com/@dracomc.cong04375?_r=1&amp;_t=ZP-9C9dbEVJRUM" target="_blank" rel="noopener noreferrer">TikTok DracoMC</a>
+    <iframe class="music-player" src="https://www.nhaccuatui.com/mh/auto/WYSvKJY2Gbmy" title="For the First Time by Mac DeMarco" allow="autoplay; encrypted-media" allowfullscreen></iframe>
   </main>
-  <iframe class="background-music" title="For the First Time by Mac DeMarco" allow="autoplay; encrypted-media"></iframe>
-  <script>
-    const musicPlayer = document.querySelector(".background-music");
-
-    document.addEventListener("pointerdown", () => {
-      musicPlayer.src = "https://www.nhaccuatui.com/mh/auto/WYSvKJY2Gbmy";
-    }, { once: true, passive: true });
-  </script>
 </body>
 </html>
