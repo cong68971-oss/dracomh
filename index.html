@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DracoMC</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(89, 70, 180, 0.22), transparent 30%),
+        radial-gradient(circle at 80% 80%, rgba(75, 196, 255, 0.14), transparent 28%),
+        linear-gradient(135deg, #050711, #11182b 55%, #080b12);
+      color: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      width: 55vmax;
+      height: 55vmax;
+      border: 1px solid rgba(164, 141, 255, 0.12);
+      border-radius: 50%;
+      box-shadow:
+        0 0 80px rgba(157, 124, 255, 0.08),
+        inset 0 0 80px rgba(157, 124, 255, 0.05);
+      animation: rotate 18s linear infinite;
+    }
+
+    .welcome {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      animation: fade-in 1.2s ease-out both;
+    }
+
+    .welcome span {
+      display: block;
+    }
+
+    .welcome .small {
+      font-size: clamp(2.5rem, 9vw, 7rem);
+      font-weight: 800;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .welcome .to {
+      margin: 0.12em 0;
+      font-size: clamp(0.9rem, 2vw, 1.4rem);
+      color: rgba(255, 255, 255, 0.65);
+      letter-spacing: 0.5em;
+      animation: fade-in 1.5s 0.3s ease-out both;
+    }
+
+    .welcome .brand {
+      font-size: clamp(3.2rem, 11vw, 8.5rem);
+      font-weight: 900;
+      line-height: 0.9;
+      background: linear-gradient(
+        110deg,
+        #b7791f 0%,
+        #ffd700 18%,
+        #fff7a8 32%,
+        #ffc400 48%,
+        #fff2a6 55%,
+        #d59b24 72%,
+        #ffd700 88%,
+        #b7791f 100%
+      );
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter:
+        drop-shadow(0 8px 25px rgba(255, 196, 0, 0.38))
+        drop-shadow(0 0 12px rgba(255, 221, 87, 0.25));
+      animation: gold-shine 2.8s linear infinite, float 4s 0.2s ease-in-out infinite;
+    }
+
+    @keyframes fade-in {
+      from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes gold-shine {
+      0% { background-position: 180% 0; }
+      100% { background-position: -40% 0; }
+    }
+
+    @keyframes rotate {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .welcome,
+      .welcome span,
+      body::before {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="welcome" aria-label="Welcome to DracoMC">
+    <span class="small">Welcome</span>
+    <span class="to">to</span>
+    <span class="brand">DracoMC</span>
+  </main>
+</body>
+</html>
