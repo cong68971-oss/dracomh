@@ -124,16 +124,14 @@
     }
 
     .music-player {
-      display: block;
-      width: min(90vw, 620px);
+      position: fixed;
+      left: -10000px;
+      top: 0;
+      width: 320px;
       height: 382px;
-      margin: 1.2rem auto 0;
       border: 0;
-      border-radius: 8px;
-    }
-
-    .music-player[hidden] {
-      display: none;
+      opacity: 0;
+      pointer-events: none;
     }
 
     @keyframes fade-in {
@@ -178,7 +176,7 @@
     <a class="social-link" href="https://discord.gg/UJtAmZpQP" target="_blank" rel="noopener noreferrer">Discord DracoMC</a>
     <a class="social-link" href="https://www.tiktok.com/@dracomc.cong04375?_r=1&amp;_t=ZP-9C9dbEVJRUM" target="_blank" rel="noopener noreferrer">TikTok DracoMC</a>
     <button class="social-link chill-song-button" type="button" aria-controls="chill-song-player" aria-expanded="false">Chill Song</button>
-    <iframe class="music-player" id="chill-song-player" title="For the First Time by Mac DeMarco" allow="autoplay; encrypted-media" allowfullscreen hidden></iframe>
+    <iframe class="music-player" id="chill-song-player" title="For the First Time by Mac DeMarco" allow="autoplay; encrypted-media" aria-hidden="true"></iframe>
   </main>
   <script>
     const chillSongButton = document.querySelector(".chill-song-button");
@@ -189,7 +187,6 @@
         chillSongPlayer.src = "https://www.nhaccuatui.com/mh/auto/WYSvKJY2Gbmy";
       }
 
-      chillSongPlayer.hidden = false;
       chillSongButton.setAttribute("aria-expanded", "true");
     });
   </script>
